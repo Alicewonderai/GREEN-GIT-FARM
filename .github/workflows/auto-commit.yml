@@ -2,7 +2,7 @@ name: Auto Commit Farm
 
 on:
   schedule:
-    - cron: '0 * * * *'  # Runs exactly at the top of every hour
+    - cron: '0 * * * *'  # Every hour; log timestamps use Japan Standard Time (JST, UTC+9)
   workflow_dispatch:     # Allows for manual testing
 
 jobs:
@@ -11,6 +11,7 @@ jobs:
     permissions:
       contents: write
     env:
+      TZ: Asia/Tokyo
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
